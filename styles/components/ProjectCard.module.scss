@@ -1,0 +1,203 @@
+.project {
+	width: 100%;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	animation: projectThumbnailsFadeIn 0.8s cubic-bezier(0.28, 0.11, 0.32, 1);
+	animation-fill-mode: backwards;
+	.inner {
+		position: relative;
+		display: block;
+		margin: 0;
+		text-decoration: none;
+		color: unset;
+		overflow: hidden;
+		transform: translateZ(0);
+		will-change: transform;
+		transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	}
+	.image {
+		position: relative;
+		display: block;
+		margin: 0;
+		overflow: hidden;
+		background: #fff;
+		padding: 66.6666666667% 0 0;
+		pointer-events: none;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+			opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		border-radius: 16px;
+		-webkit-mask-box-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 25.6C0 16.6392 0 12.1587 1.7439 8.73615C3.27787 5.72556 5.72556 3.27787 8.73615 1.7439C12.1587 0 16.6392 0 25.6 0H74.4C83.3608 0 87.8413 0 91.2638 1.7439C94.2744 3.27787 96.7221 5.72556 98.2561 8.73615C100 12.1587 100 16.6392 100 25.6V74.4C100 83.3608 100 87.8413 98.2561 91.2638C96.7221 94.2744 94.2744 96.7221 91.2638 98.2561C87.8413 100 83.3608 100 74.4 100H25.6C16.6392 100 12.1587 100 8.73615 98.2561C5.72556 96.7221 3.27787 94.2744 1.7439 91.2638C0 87.8413 0 83.3608 0 74.4V25.6Z" fill="black"/></svg>')
+			16 / 16px / 0;
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			-webkit-backface-visibility: hidden;
+			backface-visibility: hidden;
+			animation: fadeInAsset 0.4s ease;
+			animation-fill-mode: backwards;
+		}
+	}
+	.info {
+		display: flex;
+		flex-flow: column-reverse;
+		padding: 14px 0 0;
+		transition: opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		.title {
+			color: var(--color-text-primary);
+			margin: 0;
+			padding: 0;
+		}
+		.subtitle {
+			color: var(--color-text-secondary);
+			margin: 0;
+			padding: 0;
+		}
+	}
+	&.blurred {
+		max-width: calc(100vh - 5rem);
+		.inner {
+			border-radius: 1rem;
+		}
+		.image {
+			padding-top: 100%;
+		}
+		.info {
+			position: absolute;
+			bottom: 0;
+			width: 100%;
+			padding: 3rem 1.5rem 1.5rem;
+			display: flex;
+			flex-flow: column-reverse;
+			transition: opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+			.title {
+				color: #fff;
+				filter: drop-shadow(0 0 1rem rgba(0, 0, 0, 0.8));
+			}
+			.subtitle {
+				color: rgba(255, 255, 255, 0.5);
+				filter: drop-shadow(0 0 1rem rgba(0, 0, 0, 0.8));
+			}
+		}
+	}
+	&:first-child {
+		animation-delay: 0.5s;
+	}
+
+	&:nth-child(2) {
+		animation-delay: 0.6s;
+	}
+
+	&:nth-child(3) {
+		animation-delay: 0.7s;
+	}
+
+	&:nth-child(4) {
+		animation-delay: 0.8s;
+	}
+
+	&:nth-child(5) {
+		animation-delay: 0.9s;
+	}
+
+	&:nth-child(6) {
+		animation-delay: 1s;
+	}
+}
+
+.blur_container {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	.blur {
+		position: absolute;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		right: 0;
+		&:nth-child(1) {
+			backdrop-filter: blur(1px);
+			mask: linear-gradient(
+				rgba(0, 0, 0, 0),
+				rgba(0, 0, 0, 1) 10%,
+				rgba(0, 0, 0, 1) 30%,
+				rgba(0, 0, 0, 0) 40%
+			);
+		}
+		&:nth-child(2) {
+			backdrop-filter: blur(2px);
+			mask: linear-gradient(
+				rgba(0, 0, 0, 0) 10%,
+				rgba(0, 0, 0, 1) 20%,
+				rgba(0, 0, 0, 1) 40%,
+				rgba(0, 0, 0, 0) 50%
+			);
+		}
+		&:nth-child(3) {
+			backdrop-filter: blur(4px);
+			mask: linear-gradient(
+				rgba(0, 0, 0, 0) 15%,
+				rgba(0, 0, 0, 1) 30%,
+				rgba(0, 0, 0, 1) 50%,
+				rgba(0, 0, 0, 0) 60%
+			);
+		}
+		&:nth-child(4) {
+			backdrop-filter: blur(8px);
+			mask: linear-gradient(
+				rgba(0, 0, 0, 0) 20%,
+				rgba(0, 0, 0, 1) 40%,
+				rgba(0, 0, 0, 1) 60%,
+				rgba(0, 0, 0, 0) 70%
+			);
+		}
+		&:nth-child(5) {
+			backdrop-filter: blur(16px);
+			mask: linear-gradient(
+				rgba(0, 0, 0, 0) 40%,
+				rgba(0, 0, 0, 1) 60%,
+				rgba(0, 0, 0, 1) 80%,
+				rgba(0, 0, 0, 0) 90%
+			);
+		}
+		&:nth-child(6) {
+			backdrop-filter: blur(32px);
+			mask: linear-gradient(rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 1) 80%);
+		}
+		&:nth-child(7) {
+			z-index: 10;
+			backdrop-filter: blur(64px);
+			mask: linear-gradient(rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 1) 100%);
+		}
+	}
+	.gradient {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+	}
+}
+
+@keyframes projectThumbnailsFadeIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.95) translateY(32px);
+		filter: blur(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+		filter: blur(0);
+	}
+}
