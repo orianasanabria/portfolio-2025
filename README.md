@@ -1,12 +1,12 @@
-Install and run:
-```bash
-pnpm i
-pnpm dev
-# or npm i && npm run dev
-```
-Routes:
-- /
-- /work
-- /work/[slug]
+# Portfolio — Frontend Developer
 
-This build uses SCSS (global + modules). Tailwind and PostCSS are removed.
+This is my personal portfolio built with **Next.js**.  
+It showcases selected client work and personal projects with a focus on frontend engineering, UX/UI,and scalable component architecture.
+
+## 🚀 Tech Stack
+- Next.js 14
+- TypeScript
+- React
+- SCSS Modules
+- React Markdown
+- Tabler Icons
